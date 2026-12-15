@@ -1,217 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Светлана Гребенюк</title>
-    <style>
-        :root  {
-            --bg-color: #aa8a73;
-            --text-color: #32251d;
-            --accent-color: #5d4638;
-            --card-bg: rgba(255, 255, 255, 0.25);
-            --card-border: rgba(50, 37, 29, 0.15);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-        
-        /* Контейнер сайта */
-        .wrapper { width: 100%; max-width: 480px; display: flex; flex-direction: column; min-height: calc(100vh - 80px); }
-
-        /* Шапка */
-        .header { text-align: center; margin-bottom: 40px; padding-left: 5px; }
-        .avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 1px solid var(--card-border); }
-        .title-name { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 10px; }
-        .subtitle { font-size: 14px; color: #32251d; font-weight: 400; line-height: 1.5; }
-
-        /* Список ссылок и интерактивных карточек */
-        .links-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
-        
-        /* Базовый стиль для всех плашек */
-        .link-item, .accordion-item { 
-            display: flex; 
-            flex-direction: column;
-            background: var(--card-bg); 
-            border: 1px solid var(--card-border); 
-            border-radius: 12px; 
-            padding: 24px; 
-            text-decoration: none; 
-            color: var(--text-color); 
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
-            cursor: pointer;
-        }
-
-        /* Эффект увеличения и раскрытия при наведении */
-        .link-item:hover, .accordion-item:hover, .accordion-item.active { 
-            background: rgba(255, 255, 255, 0.05); 
-            border-color: rgba(255, 255, 255, 0.2); 
-            transform: scale(1.02); /* Эффект «становится больше» */
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
-        
-        /* Главная строка внутри плашки */
-        .main-row { display: flex; align-items: center; width: 100%; }
-        .link-num { font-size: 13px; font-weight: 500; color: rgba(50, 37, 29, 0.6); margin-right: 20px; min-width: 20px; font-variant-numeric: tabular-nums; }
-        .link-text { flex-grow: 1; }
-        .link-title { font-size: 17px; font-weight: 500; letter-spacing: -0.2px; }
-        .link-arrow { font-size: 18px; color: rgba(50, 37, 29, 0.5);; margin-left: 15px; transition: transform 0.3s ease; }
-        
-        /* Анимация стрелки при раскрытии */
-        .accordion-item:hover .link-arrow, .accordion-item.active .link-arrow { transform: rotate(90deg); color: var(--text-color); }
-        .link-item:hover .link-arrow { color: #32251d }
-
-        /* Скрытый блок с подробным описанием и кнопкой */
-        .hidden-content { 
-            max-height: 0; 
-            overflow: hidden; 
-            transition: max-height 0.3s ease-out, opacity 0.3s ease; 
-            opacity: 0;
-            padding-left: 40px; 
-        }
-        
-        /* Раскрытие срабатывает при наведении (hover) или принудительном классе active (для мобильных) */
-        .accordion-item:hover .hidden-content, .accordion-item.active .hidden-content { 
-            max-height: 600px; 
-            opacity: 1;
-            margin-top: 15px;
-        }
-
-        .extended-descr { font-size: 14px; color: rgba(50, 37, 29, 0.8); line-height: 1.6; margin-bottom: 20px; }
-        
-        /* Премиальная кнопка перехода */
-        .buy-btn { 
-            display: inline-block; 
-            background: #32251d; 
-            color: #ffffff; 
-            text-align: center; 
-            padding: 14px 24px; 
-            border-radius: 8px; 
-            font-size: 14px; 
-            font-weight: 600; 
-            text-decoration: none; 
-            transition: background 0.2s; 
-            border: none;
-            width: 100%;
-        }
-        .buy-btn:hover { background: #e6e6e6; }
-
-        /* Юридический подвал */
-        .footer { text-align: center; margin-top: auto; padding-top: 40px; }
-        .legal-info { font-size: 11px; color: #555; margin-bottom: 10px; line-height: 1.4; }
-        .legal-links { display: flex; justify-content: center; gap: 15px; }
-        .legal-links a { font-size: 11px; color: #32251d; text-decoration: none; border-bottom: 1px dashed #444; transition: 0.2s; }
-        .legal-links a:hover { color: #fff; border-bottom-color: #fff; }
-    </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ee">
+<meta name="description" content="Светлана Гребенюк — практики осознанности, внутренней опоры и личного ресурса. Курсы, интенсивы и закрытое сообщество.">
+<meta property="og:title" content="Светлана Гребенюк — пространство внутренней опоры"><meta property="og:description" content="Бережная работа с привычками, убеждениями и вниманием к себе. Выберите подходящий формат.">
+<title>Светлана Гребенюк — пространство внутренней опоры</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script defer src="script.js"></script>
 </head>
 <body>
-
-    <div class="wrapper">
-        
-        <header class="header">
-            <img class="avatar" src="avatar.jpg" alt="Светлана Гребенюк">
-            <h1 class="title-name">Светлана<br>Гребенюк</h1>
-            <p class="subtitle">Комплексное оздоровление, детокс, энергия и глубокий ресурс вашей Души 🌱</p>
-        </header>
-
-        
-        <main class="links-list">
-            
-             <a href="courses.html" class="link-item" style="border-color: #32251d; background: #32251d; text-decoration: none; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(50, 37, 29, 0.15);">
-                <div class="main-row">
-                    <span class="link-num" style="color: #aa8a73; font-weight: bold;">★</span>
-                    <div class="link-text">
-                        <div class="link-title" style="font-weight: 600; color: #ffffff; letter-spacing: 0.3px;">Все курсы и актуальные тарифы</div>
-                    </div>
-                    <span class="link-arrow" style="color: #aa8a73; font-weight: bold;">➔</span>
-                </div>
-            </a>
-            <div class="accordion-item" onclick="toggleAccordion(this)">
-                <div class="main-row">
-                    <span class="link-num">01</span>
-                    <div class="link-text">
-                        <div class="link-title" style="color: var(--text-color); font-weight: 500;">Закрытый клуб</div>
-                    </div>
-                    <span class="link-arrow">➔</span>
-                </div>
-                <div class="hidden-content">
-                    <p class="extended-descr" style="color: #32251d; opacity: 0.9; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
-                        Кулуарное комьюнити для тех, кто готов разобрать свое здоровье по полочкам, вернуть высокий уровень энергии и раскрыть внутренний ресурс. Практики детокса, эфиры по оздоровлению и поддерживающее поле.
-                    </p>
-                    <a href="club.html" class="buy-btn" style="background: #32251d; color: #ffffff; text-decoration: none; display: inline-block; text-align: center; width: 100%; padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 14px;" onclick="event.stopPropagation();">Узнать подробнее и вступить ➔</a>
-                </div>
-            </div>
-
-            <!-- Мини-курс 1 -->
-            <div class="accordion-item" onclick="toggleAccordion(this)">
-                <div class="main-row">
-                    <span class="link-num">02</span>
-                    <div class="link-text">
-                        <div class="link-title">Мини-курс «Внутренний ресурс»</div>
-                    </div>
-                    <span class="link-arrow">➔</span>
-                </div>
-                <div class="hidden-content">
-                    <p class="extended-descr">
-                        Практический материал о том, как перестать искать стабильность снаружи и обнаружить источник силы внутри себя. Алгоритмы восстановления ментального и физического тонуса, работа с внутренним состоянием.
-                    </p>
-                    <a href="courses.html" class="buy-btn" onclick="event.stopPropagation();">Подробнее о тарифах ➔</a>
-                </div>
-            </div>
-
-                        <!-- ОБНОВЛЕННАЯ ПЛАШКА МИНИ-КУРСА 1 -->
-            <div class="accordion-item" onclick="toggleAccordion(this)">
-                <div class="main-row">
-                    <span class="link-num">02</span>
-                    <div class="link-text">
-                        <div class="link-title" style="color: var(--text-color); font-weight: 500;">Интенсив «Освобождение от программ»</div>
-                    </div>
-                    <span class="link-arrow">➔</span>
-                </div>
-                <div class="hidden-content">
-                    <p class="extended-descr" style="color: #32251d; opacity: 0.9; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
-                         Глубокое погружение для обнаружения и деструкции чужих ментальных установок, страхов и блоков. Освобождаем заблокированную энергию и направляем её на реальный рост масштаба вашей личности.
-                    </p>
-                    <a href="courses.html" class="buy-btn" style="background: #32251d; color: #ffffff; text-decoration: none; display: inline-block; text-align: center; width: 100%; padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 14px;" onclick="event.stopPropagation();">Подробнее о тарифах ➔</a>
-                </div>
-            </div>
-
-
-            <!--  Телеграм-канал -->
-            <a href="https://t.me/svetlana_grebenyuk" target="_blank" class="link-item" style="text-decoration: none; display: flex; flex-direction: column;">
-                <div class="main-row">
-                    <span class="link-num" style="color: #32251d; opacity: 0.6; font-weight: 500;">04</span>
-                    <div class="link-text">
-                        <div class="link-title" style="color: #32251d; font-weight: 500;">Телеграм-канал</div>
-                    </div>
-                    <span class="link-arrow" style="color: #32251d; opacity: 0.5;">↗</span>
-                </div>
-            </a>
-
-
-        </main>
-
-        <footer class="footer">
-            <div class="legal-info">Самозанятая Гребенюк Светлана</div>
-            <div class="legal-links">
-                <a href="privacy.html" target="_blank">Политика конфиденциальности</a>
-                <a href="oferta.html" target="_blank">Публичная оферта</a>
-                <a href="cookie.html" target="_blank">Файлы Cookie</a>
-            </div>
-        </footer>
-    </div>
-
-    <script>
-        function toggleAccordion(element) {
-            if (window.innerWidth <= 768) {
-                let items = document.getElementsByClassName("accordion-item");
-                for (let i = 0; i < items.length; i++) {
-                    if (items[i] !== element) {
-                        items[i].classList.remove("active");
-                    }
-                }
-                element.classList.toggle("active");
-            }
-        }
-    </script>
-</body>
-</html>
+<div class="announcement"><i></i> Пространство бережных изменений и внутренней опоры</div>
+<header class="site-header" id="top">
+<a class="brand" href="index.html"><span class="brand-mark">СГ</span><span>Светлана<strong>Гребенюк</strong></span></a>
+<button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+<nav class="main-nav"><a href="#approach">Подход</a><a href="#programs">Программы</a><a href="club.html">Закрытый клуб</a><a href="#about">О Светлане</a></nav>
+<a class="header-cta" href="https://t.me/svetlana_grebenyuk" target="_blank" rel="noopener">Связаться <b>↗</b></a>
+</header>
+<main>
+<section class="hero shell">
+<div class="hero-copy reveal"><p class="eyebrow"><i></i> ПРАКТИКИ ВНУТРЕННЕЙ ОПОРЫ</p>
+<h1>Вернуться к себе.<br><em>Почувствовать опору.</em></h1>
+<p class="lead">Пространство для тех, кто хочет лучше понимать себя, бережнее обращаться со своим ресурсом и создавать изменения в повседневной жизни.</p>
+<div class="actions"><a class="button dark" href="#programs">Выбрать свой формат <b>↗</b></a><a class="text-link" href="#about">Познакомиться со Светланой ↓</a></div>
+<p class="small-note">✳ &nbsp;В своём темпе. Без гонки за идеальностью.</p></div>
+<div class="hero-visual reveal"><div class="portrait"><img src="avatar.jpg" alt="Светлана Гребенюк"><div class="portrait-caption"><strong>Светлана Гребенюк</strong><small>ПРОСТРАНСТВО РОСТА И ОСОЗНАННОСТИ</small></div></div><div class="portrait-seal">внимание<br><em>к себе</em><br>✳</div></div>
+</section>
+<div class="values"><span>Бережный подход</span><i>✳</i><span>Практика вместо спешки</span><i>✳</i><span>Осознанный выбор</span><i>✳</i><span>Поддержка сообщества</span></div>
+<section class="section shell" id="approach"><p class="kicker">01 / ПОДХОД</p><div class="split"><h2>Не становиться<br>кем-то другим.<br><em>Услышать себя.</em></h2><div><p class="serif-lead">Иногда перемены начинаются не с большого рывка, а с паузы, честного вопроса и небольшого действия.</p><p class="muted">Здесь собраны обучающие материалы и практики, которые помогают направить внимание на своё состояние, замечать привычные реакции и постепенно укреплять внутреннюю опору.</p><a class="under-link" href="#programs">Посмотреть программы →</a></div></div>
+<div class="principles"><article><small>01</small><b>◌</b><h3>Внимание к себе</h3><p>Замечать свои потребности, чувства и привычные способы реагирования.</p></article><article><small>02</small><b>✳</b><h3>Маленькие шаги</h3><p>Переводить понимание в конкретные действия повседневной жизни.</p></article><article><small>03</small><b>⌁</b><h3>Поддерживающая среда</h3><p>Не оставаться один на один с вопросами и находить поддержку в сообществе.</p></article></div></section>
+<section class="section programs" id="programs"><div class="shell"><p class="kicker">02 / ПРОГРАММЫ</p><div class="heading-row"><h2>Выберите свой<br><em>следующий шаг</em></h2><p class="muted">Разные форматы — для разных этапов и запросов. Начните с того, что сейчас ощущается наиболее близким.</p></div>
+<div class="program-grid">
+<article class="program-card"><div class="art art-one"><span>внутри<br>есть опора</span></div><div class="program-info"><small>МИНИ-КУРС</small><h3>«Внутренний ресурс»</h3><p>Три последовательных урока о внимании к себе, личных границах и формировании внутренней опоры.</p><ul><li>Аудит текущего состояния</li><li>Практики фокуса и центрирования</li><li>Полезные привычки в повседневности</li></ul><div class="price"><strong>1 490 ₽</strong><a href="courses.html" aria-label="Подробнее о мини-курсе">↗</a></div></div></article>
+<article class="program-card"><div class="art art-two"><span>НОВЫЙ<br>ВЗГЛЯД</span></div><div class="program-info"><small>ИНТЕНСИВ</small><h3>«Освобождение от программ»</h3><p>Работа с усвоенными установками, повторяющимися сценариями и убеждениями, влияющими на выбор.</p><ul><li>Исследование привычных установок</li><li>Осмысление страхов и ограничений</li><li>Личные границы и новые решения</li></ul><div class="price"><strong>1 990 ₽</strong><a href="courses.html" aria-label="Подробнее об интенсиве">↗</a></div></div></article>
+<article class="program-card"><div class="art art-three"><span>МЕСТО<br>ДЛЯ СЕБЯ</span></div><div class="program-info"><small>ЗАКРЫТОЕ СООБЩЕСТВО</small><h3>«Закрытый клуб»</h3><p>Пространство для регулярных практик, тематических эфиров и поддержки сообщества.</p><ul><li>Практики и тематические эфиры</li><li>Поддерживающее сообщество</li><li>Два формата участия</li></ul><div class="price"><strong>от 1 500 ₽</strong><a href="club.html" aria-label="Подробнее о клубе">↗</a></div></div></article>
+</div><p class="fineprint">Стоимость указана по опубликованным на сайте тарифам. Перед оплатой уточните актуальность цены и содержание программы.</p></div></section>
+<section class="section shell" id="quiz"><div class="quiz-panel"><div class="quiz-intro"><p class="eyebrow light"><i></i> НЕБОЛЬШОЙ ШАГ К СЕБЕ</p><h2>Что сейчас больше всего<br><em>забирает ваше внимание?</em></h2><p>Ответьте на три вопроса — и получите подсказку, с какого направления можно начать знакомство с проектом.</p><small>Мини-опрос для саморефлексии, не диагностика и не медицинская рекомендация.</small></div>
+<div class="quiz" data-quiz><div class="progress"><span data-progress-bar></span></div><div class="quiz-meta"><span data-step-label>ВОПРОС 1 ИЗ 3</span><span data-progress-count>01 / 03</span></div><h3 data-question>Что сейчас чаще всего занимает ваши мысли?</h3><div class="quiz-options" data-options><button data-score="overload">Слишком много дел и мало пауз</button><button data-score="clarity">Не понимаю, чего хочу именно я</button><button data-score="boundaries">Сложно говорить «нет» и выбирать себя</button></div><div class="quiz-result" data-result hidden></div><div class="quiz-controls"><button data-back disabled>← Назад</button><button class="next" data-next disabled>Далее →</button></div></div></div></section>
+<section class="section shell about" id="about"><p class="kicker">03 / ЗНАКОМСТВО</p><div class="about-grid"><div class="about-photo"><img src="avatar.jpg" alt="Портрет Светланы Гребенюк" loading="lazy"></div><div><p class="eyebrow"><i></i> ДАВАЙТЕ ЗНАКОМИТЬСЯ</p><h2>Я — Светлана.<br><em>Рада вам.</em></h2><p class="serif-lead">Я создала это пространство для людей, которым важно остановиться, прислушаться к себе и уделить внимание своему внутреннему состоянию.</p><p class="muted">Здесь я делюсь обучающими материалами, практиками и размышлениями о личном ресурсе, привычках, убеждениях и переменах. Мне важно, чтобы каждый мог выбрать подходящий формат и двигаться в своём темпе.</p><p class="signature">С теплом,<br><em>Светлана</em></p><a class="button outline" href="https://t.me/svetlana_grebenyuk" target="_blank" rel="noopener">Перейти в Telegram ↗</a></div></div></section>
+<section class="section faq"><div class="shell faq-grid"><div><p class="kicker">04 / ВАЖНО ЗНАТЬ</p><h2>Частые<br><em>вопросы</em></h2><p class="muted">Не нашли ответ? Напишите в Telegram — поможем разобраться с форматом до оплаты.</p><a class="under-link" href="https://t.me/svetlana_grebenyuk" target="_blank" rel="noopener">Задать вопрос →</a></div><div class="faq-list">
+<details><summary>С чего лучше начать?<b>+</b></summary><p>Посмотрите описание мини-курса и интенсива. Если сомневаетесь, напишите Светлане и расскажите о своём запросе.</p></details>
+<details><summary>Можно ли заниматься в своём темпе?<b>+</b></summary><p>Формат и условия доступа зависят от конкретной программы. Уточните их перед оплатой в Telegram.</p></details>
+<details><summary>Чем клуб отличается от курса?<b>+</b></summary><p>Курс — самостоятельная обучающая программа. Клуб — формат регулярного участия с практиками, эфирами и сообществом.</p></details>
+<details><summary>Это медицинская или психотерапевтическая помощь?<b>+</b></summary><p>Нет. Материалы проекта носят информационный и образовательный характер, не заменяют консультацию врача или квалифицированного специалиста по психическому здоровью и не предназначены для диагностики или лечения заболеваний.</p></details>
+</div></div></section>
+<section class="closing"><p class="eyebrow light"><i></i> ВАШ СЛЕДУЮЩИЙ ШАГ</p><h2>Начните с разговора.<br><em>Остальное — постепенно.</em></h2><p>Задайте вопрос, уточните программу или просто познакомьтесь с материалами в Telegram.</p><a class="button cream" href="https://t.me/svetlana_grebenyuk" target="_blank" rel="noopener">Открыть Telegram ↗</a></section>
+</main>
+<footer class="footer"><div class="footer-main shell"><a class="brand" href="#top"><span class="brand-mark">СГ</span><span>Светлана<strong>Гребенюк</strong></span></a><p>Практики осознанности,<br>внутренней опоры и личного ресурса.</p><nav><a href="courses.html">Программы</a><a href="club.html">Закрытый клуб</a><a href="https://t.me/svetlana_grebenyuk" target="_blank" rel="noopener">Telegram ↗</a></nav></div><div class="footer-bottom shell"><span>© <span data-year></span> Светлана Гребенюк</span><span><a href="privacy.html">Политика конфиденциальности</a> · <a href="oferta.html">Публичная оферта</a></span><small>Информация на сайте не является медицинской рекомендацией.</small></div></footer>
+</body></html>
