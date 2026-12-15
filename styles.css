@@ -122,3 +122,93 @@
 .course-fit p{font-size:11px;line-height:1.75;color:#687267;margin:0}
 .metaphor-card.selected .metaphor-art:after{filter:brightness(1.08);box-shadow:0 0 0 18px #f4e9d04a,0 0 60px 25px #f0dfb899}
 @media(prefers-reduced-motion:reduce){.metaphor-card,.metaphor-card:hover,.metaphor-card[aria-pressed=true]{transform:none;transition:none}}
+
+
+/* Sales-page elements: real metaphor imagery, presenter placeholder, transparent learning samples. */
+.video-placeholder{position:relative;width:100%;height:500px;max-height:62vw;min-height:390px;overflow:hidden;border-radius:48% 48% 6px 6px;background:#d9dfd1;box-shadow:0 24px 65px #26362d1c;isolation:isolate}
+.video-placeholder img{width:100%;height:100%;object-fit:cover;object-position:center 27%;filter:saturate(.78);display:block}
+.video-placeholder-shade{position:absolute;inset:0;background:linear-gradient(180deg,#2230250a 25%,#223025b8 100%)}
+.video-placeholder-center{position:absolute;inset:auto 18px 54px;display:grid;justify-items:center;gap:11px;color:#fff;text-align:center}
+.video-play{width:62px;height:62px;border:1px solid #ffffffb8;border-radius:50%;display:grid;place-items:center;padding-left:4px;font-size:17px;background:#ffffff20;backdrop-filter:blur(8px)}
+.video-placeholder-center strong{font:500 27px/1.1 var(--serif)}
+.video-placeholder-center small{font-size:9px;letter-spacing:.08em;color:#ffffffdc}
+.video-placeholder-tag{position:absolute;left:20px;top:20px;color:#fff;font-size:8px;letter-spacing:.18em;border:1px solid #ffffff80;padding:8px 11px;background:#33463740}
+.video-caption{display:grid;gap:3px;padding:13px 10px 0}
+.video-caption span{font:500 20px var(--serif)}
+.video-caption small{font-size:10px;color:var(--muted)}
+.hero-visual .portrait-seal{display:none}
+.metaphor-art{display:block}
+.metaphor-art img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.metaphor-art:before,.metaphor-art:after{z-index:0}
+.metaphor-art img{z-index:-1}
+.metaphor-art i,.metaphor-art b{z-index:1;color:#fff;text-shadow:0 2px 12px #172318a6}
+.art{isolation:isolate}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:-1;filter:saturate(.86);transition:transform .7s ease}
+.art:before,.art:after{display:none}
+.program-card:hover .art img,.detail-card:hover .art img{transform:scale(1.045)}
+.art span{z-index:1;display:inline-block;padding:10px 15px;background:#f4f1e4b8;backdrop-filter:blur(5px);color:#35483b;font:italic 22px/1.15 var(--serif);letter-spacing:0;text-shadow:none}
+.course-page-card{overflow:hidden;position:relative;display:grid;place-items:center;isolation:isolate}
+.course-page-card:before,.course-page-card:after{display:none}
+.course-page-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.course-page-card span{z-index:1;background:#f4f1e4c9;padding:16px 21px;border-radius:50%;backdrop-filter:blur(6px)}
+.what-you-get{padding:13px 14px;background:#f1f0e9;margin-top:13px;border-left:2px solid #87977d}
+.what-you-get small,.what-you-get-detail>small,.course-promise small{display:block;color:var(--clay);font-size:8px;letter-spacing:.14em;font-weight:700;margin-bottom:6px}
+.what-you-get p{margin:0;color:#58665b;font-size:10px;line-height:1.7}
+.sample-lesson{background:#ecece3}
+.sample-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:start}
+.sample-intro{position:sticky;top:110px}
+.sample-duration{display:inline-block;margin-top:20px;padding:7px 10px;border:1px solid #c9cdbf;color:#687565;font-size:8px;letter-spacing:.15em}
+.sample-card{background:#f8f6f0;padding:30px 34px;border:1px solid #dcded3;box-shadow:0 18px 44px #263b3010}
+.sample-card-head{display:flex;justify-content:space-between;color:#8b927f;font-size:8px;letter-spacing:.15em;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.sample-card h3{font:500 29px/1.18 var(--serif);margin:22px 0 12px}
+.sample-situation{font-size:12px;line-height:1.75;color:#657064;padding:14px 16px;background:#efeee7}
+.sample-situation b{color:var(--deep)}
+.sample-steps{display:grid;gap:13px;margin:20px 0}
+.sample-steps>div{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.sample-steps i{width:28px;height:28px;border:1px solid #c8d0c1;border-radius:50%;display:grid;place-items:center;font-style:normal;color:var(--olive);font-size:9px}
+.sample-steps span{display:grid;gap:4px}
+.sample-steps b{font:500 18px var(--serif)}
+.sample-steps small{font-size:11px;line-height:1.65;color:#69736a}
+.sample-exercise{padding:17px 18px;background:#e8ebe1;border-left:2px solid var(--olive);margin:20px 0}
+.sample-exercise b{font:500 19px var(--serif)}
+.sample-exercise p{font-size:11px;line-height:1.75;color:#5d6a5e;margin:6px 0 0}
+.sample-note{color:#8a9085;font-size:9px;line-height:1.65;margin:15px 0}
+.journey-section{background:#f8f6f0}
+.journey-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:38px}
+.journey-grid article{padding:23px 20px 22px;border:1px solid var(--line);background:#f2f1e9;min-height:185px}
+.journey-grid article>i{display:grid;place-items:center;width:34px;height:34px;border:1px solid #bbc5b5;border-radius:50%;font-style:normal;font-size:9px;color:var(--olive);margin-bottom:20px}
+.journey-grid h3{font:500 21px var(--serif);margin:0 0 8px}
+.journey-grid p{font-size:10px;line-height:1.75;color:#687368;margin:0}
+.journey-notice{margin:22px 0 0;padding:13px 16px;background:#eeeee7;color:#757e72;font-size:10px;line-height:1.7}
+.testimonial-section{background:#e5e8df}
+.testimonial-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:center}
+.testimonial-empty{position:relative;background:#f7f5ef;padding:35px 38px;border:1px solid #d8ddd1}
+.testimonial-mark{position:absolute;right:25px;top:-9px;color:#b9c3b2;font:90px/1 var(--serif)}
+.testimonial-empty h3{position:relative;font:500 28px/1.2 var(--serif);max-width:440px;margin:0 0 13px}
+.testimonial-empty p{font-size:12px;line-height:1.85;color:#687368;max-width:540px;margin:0 0 20px}
+.product-detail-grid{align-items:stretch}
+.product-detail-card .art{height:270px;position:relative}
+.product-detail-card .detail-content{padding:28px 30px}
+.course-promise{background:#eeeee7;padding:15px 17px;border-left:2px solid var(--olive);margin:18px 0}
+.course-promise p{font-size:12px;line-height:1.75;color:#58675b;margin:0}
+.course-subhead{font:500 22px var(--serif);margin:23px 0 11px}
+.module-list{display:grid;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.module-list>div{display:grid;grid-template-columns:29px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.module-list>div:last-child{border-bottom:0}
+.module-list i{font-style:normal;color:var(--clay);font-size:9px;padding-top:4px}
+.module-list span{display:grid;gap:5px}
+.module-list b{font:500 18px var(--serif)}
+.module-list small{font-size:10px;line-height:1.7;color:#6b756a}
+.what-you-get-detail{padding:15px 17px;background:#eeeee7;margin:17px 0}
+.what-you-get-detail ul{border:0;padding:0;margin:6px 0 0}
+.what-you-get-detail li{font-size:10px;line-height:1.65;padding:5px 0}
+.course-preview-note{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:22px 25px;margin-top:23px;background:#f0eee6;border:1px solid var(--line)}
+.course-preview-note>div{max-width:730px}
+.course-preview-note small{color:var(--clay);font-size:8px;letter-spacing:.14em;font-weight:700}
+.course-preview-note h3{font:500 22px var(--serif);margin:7px 0}
+.course-preview-note p{font-size:10px;line-height:1.75;color:#697368;margin:0}
+.course-preview-note .under-link{white-space:nowrap;flex-shrink:0}
+@media(max-width:980px){.journey-grid{grid-template-columns:repeat(2,1fr)}.sample-grid,.testimonial-inner{gap:4vw}}
+@media(max-width:760px){.video-placeholder{height:440px;max-height:none;min-height:0;border-radius:46% 46% 5px 5px}.video-placeholder-center{bottom:42px}.video-placeholder-center strong{font-size:24px}.sample-grid,.testimonial-inner{grid-template-columns:1fr;gap:22px}.sample-intro{position:static}.sample-card{padding:23px 20px}.journey-grid{grid-template-columns:1fr 1fr;gap:9px}.journey-grid article{min-height:175px;padding:18px 15px}.testimonial-empty{padding:28px 22px}.product-detail-card .art{height:230px}.product-detail-card .detail-content{padding:23px 20px}.course-preview-note{align-items:flex-start;flex-direction:column;padding:19px}.course-preview-note .under-link{white-space:normal}}
+@media(max-width:420px){.journey-grid{grid-template-columns:1fr}.video-placeholder{height:400px}.metaphor-art{height:190px}.metaphor-card-copy strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.art img{transition:none}.program-card:hover .art img,.detail-card:hover .art img{transform:none}}
