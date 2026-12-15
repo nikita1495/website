@@ -116,3 +116,9 @@
 @media(max-width:900px){.metaphor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metaphor-art{height:250px}}
 @media(max-width:760px){.metaphor-grid{gap:10px}.metaphor-art{height:220px}.metaphor-card-copy{padding:14px}.metaphor-card-copy strong{font-size:22px}.metaphor-result{grid-template-columns:1fr;padding:22px;gap:17px}.metaphor-result-actions{min-width:0;width:100%}.metaphor-result-actions .button{width:100%}}
 @media(max-width:380px){.metaphor-art{height:180px}.metaphor-card-copy strong{font-size:20px}.metaphor-card-copy span{font-size:10px}}
+
+.course-fit{margin:18px 0 4px;padding:14px 15px;background:#eeede5;border-left:2px solid #87977d}
+.course-fit small{display:block;color:var(--clay);font-size:8px;letter-spacing:.13em;font-weight:700;margin-bottom:6px}
+.course-fit p{font-size:11px;line-height:1.75;color:#687267;margin:0}
+.metaphor-card.selected .metaphor-art:after{filter:brightness(1.08);box-shadow:0 0 0 18px #f4e9d04a,0 0 60px 25px #f0dfb899}
+@media(prefers-reduced-motion:reduce){.metaphor-card,.metaphor-card:hover,.metaphor-card[aria-pressed=true]{transform:none;transition:none}}
