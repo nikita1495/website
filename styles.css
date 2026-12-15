@@ -229,3 +229,10 @@
 .club-rhythm-grid p{font-size:10px;line-height:1.7;color:#697368;margin:0}
 @media(max-width:900px){.club-rhythm-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.club-rhythm-grid{grid-template-columns:1fr}}
+
+
+/* Текстовая обложка для готового курса «5 ключей»: без фотографии или скриншота курса. */
+.art.course-mark{background:#e7e8df;color:var(--deep);font-style:normal;display:flex;align-items:center;justify-content:center;gap:16px;letter-spacing:0}
+.art.course-mark:before,.art.course-mark:after{display:none}
+.art.course-mark .course-mark-number{font:500 78px/1 var(--serif);color:var(--clay)}
+.art.course-mark .course-mark-copy{font:700 11px/1.7 var(--sans);letter-spacing:.16em;text-align:left;color:var(--deep)}
