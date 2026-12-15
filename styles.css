@@ -77,3 +77,42 @@
 .placeholder{background:#fff0d6;color:#825d29;padding:1px 5px;border-radius:3px;font-weight:600}
 @media(max-width:760px){.hero-visual:before{width:145px;height:145px;right:-16px;top:-18px}.legal-shell{padding-top:35px;padding-bottom:60px}.legal-content{font-size:13px}.legal-content h2{font-size:22px}.legal-content table{font-size:11px}.legal-content th,.legal-content td{padding:8px}.legal-details{padding:18px}}
 @media(prefers-reduced-motion:reduce){.hero-visual:before,.hero-visual:after,.portrait img,.portrait-seal,.art-one:before,.art-one:after,.art-two:before,.art-three:before,.page-art:before,.page-art:after,.club-art:before,.club-art:after,.club-art span,.values-track{animation:none!important}.scroll-in{opacity:1;transform:none;transition:none}.program-card,.detail-card{transition:none}}
+
+
+/* Commercial entry point: metaphor cards are an invitation to reflect, not a fortune-telling mechanic. */
+.metaphor-section{background:#ecece3}
+.metaphor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.metaphor-card{appearance:none;border:1px solid #dcded3;background:#f8f6f0;padding:0;text-align:left;color:var(--ink);cursor:pointer;min-width:0;display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;overflow:hidden}
+.metaphor-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #263b3016;border-color:#aab69f}
+.metaphor-card[aria-pressed=true]{border:2px solid var(--olive);box-shadow:0 14px 34px #263b3020;transform:translateY(-4px)}
+.metaphor-art{height:270px;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate}
+.metaphor-art i{position:absolute;top:15px;left:16px;font:10px var(--sans);letter-spacing:.13em;color:#52644f;font-style:normal}
+.metaphor-art b{position:absolute;bottom:18px;left:18px;font:10px var(--sans);letter-spacing:.2em;color:#435343}
+.metaphor-art:before,.metaphor-art:after{content:"";position:absolute;pointer-events:none}
+.metaphor-art.gate{background:radial-gradient(circle at 54% 37%,#f0e9d8 0 11%,transparent 12%),linear-gradient(145deg,#d9e0d1,#b7c4b1)}
+.metaphor-art.gate:before{height:190px;width:118px;bottom:-1px;left:50%;transform:translateX(-50%);border:1px solid #667d68;border-bottom:0;border-radius:100px 100px 0 0;background:linear-gradient(180deg,#e7e8d9aa,#82947a22);box-shadow:0 0 0 12px #f4f1e533,0 0 0 28px #f4f1e522}
+.metaphor-art.gate:after{height:28px;width:28px;border-radius:50%;background:#e8d6a8;top:27%;left:55%;box-shadow:0 0 28px 15px #f5eacb85}
+.metaphor-art.mirror{background:linear-gradient(150deg,#d9dfd9,#b6c8c0 52%,#8ca79b)}
+.metaphor-art.mirror:before{height:180px;width:118px;border:1px solid #627e75;border-radius:50% 50% 46% 46%;top:33px;left:50%;transform:translateX(-50%) rotate(9deg);background:linear-gradient(150deg,#f3eadc66,#809e9666);box-shadow:0 0 0 9px #f8f6f022}
+.metaphor-art.mirror:after{height:50px;width:160%;bottom:45px;left:-30%;border-top:1px solid #617c7066;border-radius:50%;box-shadow:0 -16px 0 -15px #617c7080,0 -32px 0 -31px #617c7055}
+.metaphor-art.seed{background:radial-gradient(circle at 52% 55%,#e7e4d1 0 16%,transparent 17%),linear-gradient(145deg,#e5dfcd,#b8c5a9)}
+.metaphor-art.seed:before{width:92px;height:130px;border:1px solid #62795e;border-radius:0 100% 0 100%;transform:rotate(38deg);top:55px;left:calc(50% - 35px);background:linear-gradient(145deg,#dfe7d2aa,#879e7a55);box-shadow:0 0 0 14px #f5f0dc28}
+.metaphor-art.seed:after{height:115px;width:1px;background:#62795e;left:50%;bottom:42px;transform:rotate(-8deg);box-shadow:-18px 34px 0 -0.2px #62795e,18px 50px 0 -0.2px #62795e}
+.metaphor-art.path{background:linear-gradient(180deg,#e6d9c6 0%,#d1d8c8 58%,#aab99f 100%)}
+.metaphor-art.path:before{width:145px;height:190px;bottom:-82px;left:50%;transform:translateX(-50%) perspective(140px) rotateX(42deg);border:1px solid #72856e;border-bottom:0;border-radius:65% 65% 0 0;background:linear-gradient(90deg,#f7f0dc44,#f7f0dcbb,#f7f0dc44)}
+.metaphor-art.path:after{width:62px;height:62px;top:55px;left:calc(50% - 31px);border-radius:50%;background:#eadab2;box-shadow:0 0 0 16px #f4e9d04a,0 0 45px 22px #f0dfb899}
+.metaphor-card-copy{display:grid;gap:7px;padding:17px 18px 20px}
+.metaphor-card-copy small,.metaphor-result-copy small{color:var(--clay);font-size:8px;letter-spacing:.16em;font-weight:700}
+.metaphor-card-copy strong{font:500 24px var(--serif)}
+.metaphor-card-copy span{font-size:11px;color:var(--muted);line-height:1.55}
+.metaphor-result{margin-top:24px;padding:27px 30px;background:#f8f6f0;border:1px solid #d5dacd;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.metaphor-result[hidden]{display:none}
+.metaphor-result-copy h3{font:500 32px var(--serif);margin:7px 0}
+.metaphor-result-copy .serif-lead{font-size:20px;margin:0 0 9px}
+.metaphor-result-copy .muted{margin:0;max-width:680px}
+.metaphor-result-actions{display:grid;gap:13px;justify-items:start;min-width:205px}
+.metaphor-result-actions .button{white-space:nowrap}
+.metaphor-result-actions .under-link{font-size:10px}
+@media(max-width:900px){.metaphor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metaphor-art{height:250px}}
+@media(max-width:760px){.metaphor-grid{gap:10px}.metaphor-art{height:220px}.metaphor-card-copy{padding:14px}.metaphor-card-copy strong{font-size:22px}.metaphor-result{grid-template-columns:1fr;padding:22px;gap:17px}.metaphor-result-actions{min-width:0;width:100%}.metaphor-result-actions .button{width:100%}}
+@media(max-width:380px){.metaphor-art{height:180px}.metaphor-card-copy strong{font-size:20px}.metaphor-card-copy span{font-size:10px}}
