@@ -4,6 +4,11 @@ const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".m
 if(menu&&nav){menu.addEventListener("click",function(){const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню")});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")})})}
 const reveals=document.querySelectorAll(".reveal");
 if("IntersectionObserver"in window){const obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}})},{threshold:.12});reveals.forEach(function(el){obs.observe(el)})}else{reveals.forEach(function(el){el.classList.add("visible")})}
+const motionEls=document.querySelectorAll(".principles article,.program-card,.detail-card,.faq-list details,.plans article,.about-photo,.quiz-panel");
+motionEls.forEach(function(el){el.classList.add("scroll-in")});
+const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduceMotion||!("IntersectionObserver"in window)){motionEls.forEach(function(el){el.classList.add("in-view")})}
+else{const motionObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in-view");motionObserver.unobserve(entry.target)}})},{threshold:.12});motionEls.forEach(function(el){motionObserver.observe(el)})}
 const quiz=document.querySelector("[data-quiz]");if(!quiz)return;
 const questions=[
 {label:"ВОПРОС 1 ИЗ 3",text:"Что сейчас чаще всего занимает ваши мысли?",options:[["overload","Слишком много дел и мало пауз"],["clarity","Не понимаю, чего хочу именно я"],["boundaries","Сложно говорить «нет» и выбирать себя"]]},
