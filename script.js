@@ -1,0 +1,25 @@
+document.addEventListener("DOMContentLoaded",function(){
+const year=document.querySelector("[data-year]");if(year)year.textContent=new Date().getFullYear();
+const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
+if(menu&&nav){menu.addEventListener("click",function(){const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню")});nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")})})}
+const reveals=document.querySelectorAll(".reveal");
+if("IntersectionObserver"in window){const obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}})},{threshold:.12});reveals.forEach(function(el){obs.observe(el)})}else{reveals.forEach(function(el){el.classList.add("visible")})}
+const quiz=document.querySelector("[data-quiz]");if(!quiz)return;
+const questions=[
+{label:"ВОПРОС 1 ИЗ 3",text:"Что сейчас чаще всего занимает ваши мысли?",options:[["overload","Слишком много дел и мало пауз"],["clarity","Не понимаю, чего хочу именно я"],["boundaries","Сложно говорить «нет» и выбирать себя"]]},
+{label:"ВОПРОС 2 ИЗ 3",text:"Что хотелось бы изменить в первую очередь?",options:[["overload","Замечать усталость и вовремя останавливаться"],["clarity","Лучше понимать свои желания и ориентиры"],["boundaries","Спокойнее обозначать личные границы"]]},
+{label:"ВОПРОС 3 ИЗ 3",text:"Какой формат сейчас кажется наиболее комфортным?",options:[["overload","Небольшие уроки и практики самостоятельно"],["clarity","Структурированная программа с последовательными шагами"],["boundaries","Регулярное пространство и поддержка сообщества"]]}];
+const results={
+overload:["Начните с внимания к своему ресурсу","Похоже, сейчас особенно важно вернуть себе паузы и замечать, куда уходит внимание. Для знакомства можно посмотреть мини-курс «Внутренний ресурс».","courses.html"],
+clarity:["Начните с ясности и наблюдения","Возможно, полезно выделить время на исследование своих ориентиров и привычных решений. Посмотрите структуру мини-курса и выберите комфортный темп.","courses.html"],
+boundaries:["Начните с личных границ","Вам может быть близка тема усвоенных установок и повторяющихся сценариев. Посмотрите описание интенсива или узнайте о клубе.","club.html"]};
+let step=0;const answers=[];
+const question=quiz.querySelector("[data-question]"),opts=quiz.querySelector("[data-options]"),result=quiz.querySelector("[data-result]");
+const label=quiz.querySelector("[data-step-label]"),count=quiz.querySelector("[data-progress-count]"),bar=quiz.querySelector("[data-progress-bar]"),back=quiz.querySelector("[data-back]"),next=quiz.querySelector("[data-next]");
+function render(){const q=questions[step];label.textContent=q.label;count.textContent="0"+(step+1)+" / 03";bar.style.width=((step+1)/3*100)+"%";question.textContent=q.text;opts.innerHTML="";
+q.options.forEach(function(item){const b=document.createElement("button");b.type="button";b.textContent=item[1];b.className=answers[step]===item[0]?"selected":"";b.addEventListener("click",function(){answers[step]=item[0];opts.querySelectorAll("button").forEach(function(x){x.classList.toggle("selected",x===b)});next.disabled=false});opts.appendChild(b)});
+back.disabled=step===0;next.disabled=!answers[step];next.textContent=step===2?"Получить результат →":"Далее →";result.hidden=true;opts.hidden=false;question.hidden=false;quiz.querySelector(".quiz-meta").hidden=false;quiz.querySelector(".quiz-controls").hidden=false;back.hidden=false;next.hidden=false}
+function showResult(){const tally={overload:0,clarity:0,boundaries:0};answers.forEach(function(a){tally[a]++});const winner=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]})[0];const r=results[winner];question.hidden=true;opts.hidden=true;quiz.querySelector(".quiz-meta").hidden=true;back.hidden=true;next.hidden=true;result.innerHTML="<small>ВАШ РЕЗУЛЬТАТ</small><h3>"+r[0]+"</h3><p>"+r[1]+"</p><a href='"+r[2]+"'>Посмотреть подходящий формат →</a> &nbsp; <a href='https://t.me/svetlana_grebenyuk' target='_blank' rel='noopener'>Спросить в Telegram ↗</a>";result.hidden=false;bar.style.width="100%"}
+back.addEventListener("click",function(){if(step>0){step--;render()}});
+next.addEventListener("click",function(){if(!answers[step])return;if(step<2){step++;render()}else showResult()});render();
+});
