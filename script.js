@@ -9,6 +9,33 @@ motionEls.forEach(function(el){el.classList.add("scroll-in")});
 const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(reduceMotion||!("IntersectionObserver"in window)){motionEls.forEach(function(el){el.classList.add("in-view")})}
 else{const motionObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in-view");motionObserver.unobserve(entry.target)}})},{threshold:.12});motionEls.forEach(function(el){motionObserver.observe(el)})}
+const metaphorButtons=document.querySelectorAll("[data-metaphor]");
+const metaphorResult=document.querySelector("[data-metaphor-result]");
+if(metaphorButtons.length&&metaphorResult){
+ const cardContent={
+  threshold:{title:"Порог",prompt:"Что вы давно хотите начать, но всё ещё ждёте подходящего момента?",note:"Иногда первый шаг — не большая перемена, а честно назвать то, что хочется попробовать. Для знакомства с темой внимания к себе можно начать с мини-курса «Внутренний ресурс».",course:"courses.html#resource",start:"site_card_threshold"},
+  reflection:{title:"Отражение",prompt:"Какую привычную мысль или реакцию вы хотели бы рассмотреть под другим углом?",note:"Если вам интересна тема усвоенных установок и повторяющихся сценариев, посмотрите программу интенсива «Освобождение от программ» и решите, близок ли вам такой формат.",course:"courses.html#intensive",start:"site_card_reflection"},
+  seed:{title:"Росток",prompt:"Какую небольшую привычку или действие вы готовы бережно взрастить в ближайшие дни?",note:"Начать можно с небольших упражнений и наблюдения за своим ресурсом. Посмотрите, как устроен мини-курс «Внутренний ресурс».",course:"courses.html#resource",start:"site_card_seed"},
+  path:{title:"Путь",prompt:"Какой следующий шаг будет для вас достаточно маленьким, но реальным?",note:"Если вам важна регулярность и поддерживающее окружение, познакомьтесь с форматами закрытого клуба и сравните условия участия.",course:"club.html#plans",start:"site_card_path"}
+ };
+ const title=metaphorResult.querySelector("[data-metaphor-title]");
+ const prompt=metaphorResult.querySelector("[data-metaphor-prompt]");
+ const note=metaphorResult.querySelector("[data-metaphor-note]");
+ const bot=metaphorResult.querySelector("[data-metaphor-bot]");
+ const course=metaphorResult.querySelector("[data-metaphor-course]");
+ metaphorButtons.forEach(function(button){
+  button.addEventListener("click",function(){
+   const key=button.getAttribute("data-metaphor"),item=cardContent[key];
+   if(!item)return;
+   metaphorButtons.forEach(function(other){const selected=other===button;other.setAttribute("aria-pressed",String(selected));other.classList.toggle("selected",selected)});
+   title.textContent=item.title;prompt.textContent=item.prompt;note.textContent=item.note;
+   bot.href="https://t.me/SvetlanaGrebenyuk_Bot?start="+item.start;
+   course.href=item.course;
+   metaphorResult.hidden=false;
+   metaphorResult.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest"});
+  });
+ });
+}
 const quiz=document.querySelector("[data-quiz]");if(!quiz)return;
 const questions=[
 {label:"ВОПРОС 1 ИЗ 3",text:"Что сейчас чаще всего занимает ваши мысли?",options:[["overload","Слишком много дел и мало пауз"],["clarity","Не понимаю, чего хочу именно я"],["boundaries","Сложно говорить «нет» и выбирать себя"]]},
