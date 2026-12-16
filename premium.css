@@ -341,3 +341,10 @@ h1 em, h2 em { color: #718475; font-weight: 400; }
   html { scroll-behavior: auto; }
   *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Progressive enhancement: content remains visible when JavaScript is unavailable. */
+html.js-ready [data-reveal] { opacity: 0; transform: translateY(14px); animation: none !important; transition: opacity .7s ease, transform .7s ease; }
+html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
