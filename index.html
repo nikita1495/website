@@ -126,14 +126,15 @@
       </div>
 
       <div class="about-feed" data-about-feed>
-        <div class="about-feed-toolbar">
+                <div class="about-feed-toolbar">
           <div>
             <p class="about-feed-kicker">ВИДЕО И ФОТО</p>
-            <p class="about-feed-hint">Листайте ленту, чтобы увидеть больше</p>
+            <p class="about-feed-hint">Прокрутите в сторону — по краям есть другие материалы</p>
           </div>
-          <div class="about-feed-controls" aria-label="Управление лентой">
-            <button type="button" data-about-feed-prev aria-label="Предыдущий материал">←</button>
-            <button type="button" data-about-feed-next aria-label="Следующий материал">→</button>
+          <div class="about-feed-gesture" aria-hidden="true">
+            <span class="about-feed-gesture-line"></span>
+            <span>ГОРИЗОНТАЛЬНАЯ ЛЕНТА</span>
+            <span class="about-feed-gesture-line"></span>
           </div>
         </div>
 
@@ -141,6 +142,7 @@
           <div class="about-feed-track" data-about-feed-track></div>
         </div>
 
+        <div class="about-feed-scroll-cue" aria-hidden="true"><span data-about-feed-progress></span></div>
         <div class="about-feed-caption" aria-live="polite">
           <div class="about-feed-caption-copy">
             <span data-about-feed-type>ВИДЕО</span>
