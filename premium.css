@@ -901,3 +901,124 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   .about-feed-gesture { letter-spacing: .09em; }
   .about-feed-gesture-line { width: 9px; }
 }
+
+
+/* Галерея «О Светлане»: боковые стрелки и стабильный просмотр на мобильных. */
+.about-feed-stage {
+  --feed-arrow-width: clamp(38px, 5.2vw, 62px);
+  display: grid;
+  grid-template-columns: var(--feed-arrow-width) minmax(0, 1fr) var(--feed-arrow-width);
+  align-items: stretch;
+  gap: clamp(7px, 1.2vw, 14px);
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.about-feed-arrow {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 9px;
+  background: #70896d;
+  color: #fff;
+  box-shadow: 0 12px 30px #263b301c, inset 0 1px 0 #ffffff35;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.about-feed-arrow:hover {
+  background: #526e55;
+  box-shadow: 0 16px 34px #263b302b, inset 0 1px 0 #ffffff45;
+}
+.about-feed-arrow:active { transform: scale(.97); }
+.about-feed-arrow:focus-visible {
+  outline: 3px solid #b8c9ae;
+  outline-offset: 3px;
+}
+.about-feed-arrow svg {
+  display: block;
+  width: clamp(19px, 2.4vw, 29px);
+  height: clamp(19px, 2.4vw, 29px);
+}
+.about-feed-arrow[hidden] { display: none; }
+
+.about-feed-viewport {
+  width: 100%;
+  min-width: 0;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.about-feed-track {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 100%;
+  gap: 0;
+  padding: 0;
+}
+.about-feed-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.about-feed-media {
+  width: 100%;
+  max-width: 710px;
+  margin: 0 auto;
+  border: 1px solid #d0d8ce;
+  border-radius: 12px;
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 22px 58px #192c2025;
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.about-feed-slide.is-active .about-feed-media {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 26px 64px #192c2030;
+}
+.about-feed-media video {
+  border-radius: 11px;
+}
+.about-feed-scroll-cue {
+  max-width: 760px;
+  margin-inline: auto;
+}
+@media (max-width: 780px) {
+  .about-feed-stage {
+    --feed-arrow-width: 40px;
+    gap: 7px;
+  }
+  .about-feed-arrow { border-radius: 8px; }
+  .about-feed-arrow svg { width: 22px; height: 22px; }
+  .about-feed-viewport { max-width: none; }
+  .about-feed-track { gap: 0; padding: 0; }
+  .about-feed-slide { flex-basis: 100%; }
+  .about-feed-media { max-height: 620px; border-radius: 9px; }
+  .about-feed-media[data-orientation="landscape"] { max-height: 280px; }
+  .about-feed-scroll-cue { margin-top: 12px; }
+}
+@media (max-width: 380px) {
+  .about-feed-stage { --feed-arrow-width: 34px; gap: 6px; }
+  .about-feed-arrow svg { width: 19px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-feed-arrow,
+  .about-feed-media { transition: none; }
+}
