@@ -178,9 +178,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
       function goTo(nextIndex, smooth) {
         const normalized = modulo(nextIndex, items.length);
-        const renderPosition = items.length > 1 ? normalized + 1 : 0;
+        const useSmooth = smooth !== false;
+        let renderPosition = items.length > 1 ? normalized + 1 : 0;
+        let recenterPosition = null;
+
+        if (items.length > 1 && nextIndex < 0 && activeIndex === 0) {
+          // Кнопка «назад» проходит через левый клон последнего элемента.
+          renderPosition = 0;
+          recenterPosition = items.length;
+        } else if (items.length > 1 && nextIndex >= items.length && activeIndex === items.length - 1) {
+          // Кнопка «вперёд» проходит через правый клон первого элемента.
+          renderPosition = items.length + 1;
+          recenterPosition = 1;
+        }
+
         updateActive(normalized, renderPosition);
-        centerSlide(renderPosition, smooth !== false);
+        centerSlide(renderPosition, useSmooth);
+
+        if (recenterPosition !== null && useSmooth) {
+          window.setTimeout(function () {
+            if (activeIndex !== normalized || activeRenderIndex !== renderPosition) return;
+            updateActive(normalized, recenterPosition);
+            centerSlide(recenterPosition, false);
+          }, 680);
+        }
       }
 
       function nearestRenderPosition() {
