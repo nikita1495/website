@@ -263,3 +263,8 @@
 .premium-detail-list .detail-content{padding:34px}
 @media(max-width:900px){.premium-product{grid-template-columns:1fr}.premium-art{min-height:230px}.premium-detail-list .product-detail-card{grid-template-columns:1fr}.premium-detail-list .product-detail-card>.art{min-height:250px}}
 @media(max-width:650px){.premium-product-grid{grid-template-columns:1fr}.premium-product{grid-template-columns:125px minmax(0,1fr);min-height:0}.premium-art{min-height:100%}.premium-product-copy{padding:20px 17px}.premium-product-copy h3{font-size:23px}.premium-product-copy ul{gap:5px}.premium-detail-list .detail-content{padding:23px 20px}}
+
+.club-art{position:relative;overflow:hidden;isolation:isolate}
+.club-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.club-art:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,38,31,.08),rgba(28,38,31,.48));z-index:-1}
+.club-art>span{position:relative;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.24)}
