@@ -827,3 +827,77 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   .about-feed-caption p { font-size: 10px; }
   .about-feed-count { padding-top: 2px; font-size: 15px; }
 }
+
+
+
+/* Scroll-only gallery controls: visible neighboring cards and subtle edge cues. */
+.about-feed-toolbar { align-items: center; }
+.about-feed-gesture {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #a0aa9f;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.about-feed-gesture-line {
+  display: block;
+  width: 25px;
+  height: 1px;
+  background: #c1cbbf;
+}
+.about-feed-viewport {
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.about-feed-viewport:active { cursor: grabbing; }
+.about-feed-viewport.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.about-feed-viewport:before,
+.about-feed-viewport:after {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  width: clamp(22px, 5vw, 64px);
+  content: "";
+  pointer-events: none;
+}
+.about-feed-viewport:before {
+  left: 0;
+  background: linear-gradient(90deg, #eef0e9 0%, #eef0e9b8 24%, transparent 100%);
+}
+.about-feed-viewport:after {
+  right: 0;
+  background: linear-gradient(270deg, #eef0e9 0%, #eef0e9b8 24%, transparent 100%);
+}
+.about-feed-slide { flex-basis: min(62vw, 710px); }
+.about-feed-scroll-cue {
+  height: 2px;
+  margin: 0 0 18px;
+  overflow: hidden;
+  background: #dce1d8;
+}
+.about-feed-scroll-cue span {
+  display: block;
+  width: 34%;
+  height: 100%;
+  background: #9eac9d;
+  transform-origin: left center;
+  transition: transform .12s linear;
+}
+@media (max-width: 780px) {
+  .about-feed-gesture { gap: 7px; font-size: 6px; }
+  .about-feed-gesture-line { width: 14px; }
+  .about-feed-viewport:before,
+  .about-feed-viewport:after { width: 16px; }
+  .about-feed-slide { flex-basis: 82vw; }
+}
+@media (max-width: 480px) {
+  .about-feed-gesture { letter-spacing: .09em; }
+  .about-feed-gesture-line { width: 9px; }
+}
