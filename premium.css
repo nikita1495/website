@@ -807,7 +807,7 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   .about-section .about-heading { grid-template-columns: 1fr; gap: 17px; margin-bottom: 32px; }
   .about-heading-main h2 { font-size: 42px; }
   .about-feed { padding-top: 18px; }
-  .about-feed-track { gap: 12px; padding-inline: 9vw; }
+  .about-feed-track { gap: 12px; padding-inline: calc((100% - 82vw) / 2); }
   .about-feed-slide { flex-basis: 82vw; }
   .about-feed-media { max-height: 620px; }
   .about-feed-media[data-orientation="landscape"] { max-height: 260px; }
@@ -818,7 +818,7 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   .about-feed-hint { max-width: 190px; font-size: 9px; }
   .about-feed-controls { gap: 6px; }
   .about-feed-controls button { width: 36px; height: 36px; }
-  .about-feed-track { gap: 8px; padding-inline: 9vw; }
+  .about-feed-track { gap: 8px; padding-inline: calc((100% - 82vw) / 2); }
   .about-feed-slide { flex-basis: 82vw; }
   .about-feed-media { aspect-ratio: 4 / 5; }
   .about-feed-media[data-orientation="landscape"] { aspect-ratio: 16 / 9; }
