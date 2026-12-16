@@ -603,3 +603,10 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   .about-photo-frame { min-height: 380px; }
   .price-highlight { display: flex; align-items: flex-start; flex-direction: column; gap: 2px; }
 }
+ 
+/* Fix desktop width of the approach section.
+   The legacy .approach-section grid created a 170px first column;
+   its only child (.site-shell) was therefore squeezed into that column. */
+.approach-section {
+  display: block;
+}
