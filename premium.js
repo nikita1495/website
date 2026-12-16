@@ -440,6 +440,9 @@ document.addEventListener("DOMContentLoaded", function () {
         options.appendChild(button);
       });
       stage.append(eyebrow, title, hint, options);
+      stage.classList.remove("finder-stage-enter");
+      void stage.offsetWidth;
+      stage.classList.add("finder-stage-enter");
     }
 
     function renderResult() {
@@ -494,13 +497,22 @@ document.addEventListener("DOMContentLoaded", function () {
         answers = [];
         renderQuestion();
       });
-      actions.append(link, reset);
+      const telegram = document.createElement("a");
+      telegram.className = "finder-telegram-link";
+      telegram.href = "https://t.me/SvetlanaGrebenyuk_Bot";
+      telegram.target = "_blank";
+      telegram.rel = "noopener noreferrer";
+      telegram.textContent = "Задать вопрос в Telegram ↗";
+      actions.append(link, telegram, reset);
 
       const disclaimer = document.createElement("p");
       disclaimer.className = "finder-result-note";
       disclaimer.textContent = "Это предварительная рекомендация по вашим ответам, а не обязательное решение. Сравните содержание и условия на странице программы. Ответы не сохраняются и не отправляются.";
       result.append(eyebrow, title, description, card, actions, disclaimer);
       stage.appendChild(result);
+      stage.classList.remove("finder-stage-enter");
+      void stage.offsetWidth;
+      stage.classList.add("finder-stage-enter");
     }
 
     backButton.addEventListener("click", function () {
