@@ -47,12 +47,14 @@ document.addEventListener("DOMContentLoaded", function () {
     revealItems.forEach(function (item) { item.classList.add("is-visible"); });
   }
 
-  // The "О Светлане" gallery is driven by the separate ABOUT_SVETLANA_FEED list.
+  // Галерея материалов о Светлане: свайп, клавиатура и боковые кнопки используют одну логику.
   const aboutFeedRoot = document.querySelector("[data-about-feed]");
   const aboutFeedItems = window.ABOUT_SVETLANA_FEED;
   if (aboutFeedRoot && Array.isArray(aboutFeedItems) && aboutFeedItems.length) {
     const viewport = aboutFeedRoot.querySelector("[data-about-feed-viewport]");
     const track = aboutFeedRoot.querySelector("[data-about-feed-track]");
+    const prevButton = aboutFeedRoot.querySelector("[data-about-feed-prev]");
+    const nextButton = aboutFeedRoot.querySelector("[data-about-feed-next]");
     const typeLabel = aboutFeedRoot.querySelector("[data-about-feed-type]");
     const titleLabel = aboutFeedRoot.querySelector("[data-about-feed-title]");
     const descriptionLabel = aboutFeedRoot.querySelector("[data-about-feed-description]");
@@ -62,216 +64,228 @@ document.addEventListener("DOMContentLoaded", function () {
       return item && (item.type === "video" || item.type === "image") && item.src;
     });
 
-    // One copy at each end lets the active item always have a neighbor on both sides.
-    const renderItems = items.length > 1
-      ? [items[items.length - 1]].concat(items, [items[0]])
-      : items.slice();
-    let activeIndex = 0;
-    let activeRenderIndex = items.length > 1 ? 1 : 0;
-    let scrollFrame = false;
-    let programmaticScroll = false;
-    let programmaticScrollTimer;
+    if (viewport && track && items.length) {
+      // Клон последнего и первого элементов создаёт бесшовный переход через границы.
+      const renderItems = items.length > 1
+        ? [items[items.length - 1]].concat(items, [items[0]])
+        : items.slice();
+      let activeIndex = 0;
+      let activeRenderIndex = items.length > 1 ? 1 : 0;
+      let programmaticScroll = false;
+      let programmaticTimer = 0;
+      let settleTimer = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
 
-    function itemIndexForPosition(position) {
-      if (items.length <= 1) return 0;
-      return (position - 1 + items.length) % items.length;
-    }
+      function modulo(value, length) {
+        return ((value % length) + length) % length;
+      }
 
-    function createImage(item) {
-      const image = document.createElement("img");
-      image.src = item.type === "video" ? (item.poster || "assets/avatar.jpg") : item.src;
-      image.alt = item.alt || item.title || "Материал о Светлане";
-      image.loading = "lazy";
-      image.addEventListener("load", function () {
-        const frame = image.closest(".about-feed-media");
-        if (frame && image.naturalWidth > image.naturalHeight * 1.2) {
-          frame.dataset.orientation = "landscape";
-        }
-      });
-      return image;
-    }
+      function itemIndexForPosition(position) {
+        if (items.length <= 1) return 0;
+        return modulo(position - 1, items.length);
+      }
 
-    function updateSlide(slide, item, index, isActive) {
-      slide.classList.toggle("is-active", isActive);
-      slide.setAttribute("aria-current", isActive ? "true" : "false");
-      const frame = slide.querySelector(".about-feed-media");
-      frame.replaceChildren();
-      frame.dataset.orientation = "portrait";
-
-      if (item.type === "video" && isActive) {
-        const video = document.createElement("video");
-        video.className = "about-feed-video";
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.src = item.src;
-        video.setAttribute("aria-label", item.alt || item.title || "Видео о Светлане");
-        video.style.setProperty("--feed-crop-top", item.cropTop || "0px");
-        if (item.poster) video.poster = item.poster;
-        video.addEventListener("loadedmetadata", function () {
-          if (video.videoWidth > video.videoHeight * 1.2) {
+      function createImage(item) {
+        const image = document.createElement("img");
+        image.src = item.type === "video" ? (item.poster || "avatar.jpg") : item.src;
+        image.alt = item.alt || item.title || "Материал о Светлане";
+        image.loading = "lazy";
+        image.addEventListener("load", function () {
+          const frame = image.closest(".about-feed-media");
+          if (frame && image.naturalWidth > image.naturalHeight * 1.2) {
             frame.dataset.orientation = "landscape";
           }
         });
-        frame.appendChild(video);
-      } else {
-        frame.appendChild(createImage(item));
+        return image;
       }
 
-      if (!isActive) {
-        const select = document.createElement("button");
-        select.type = "button";
-        select.className = "about-feed-select";
-        select.setAttribute("aria-label", "Открыть материал: " + (item.title || "без названия"));
-        select.textContent = item.type === "video" ? "▶" : "↗";
-        select.addEventListener("click", function () { setActive(index, true); });
-        frame.appendChild(select);
+      function updateSlide(slide, item, isActive) {
+        slide.classList.toggle("is-active", isActive);
+        slide.setAttribute("aria-current", isActive ? "true" : "false");
+        const frame = slide.querySelector(".about-feed-media");
+        if (!frame) return;
+        frame.replaceChildren();
+        frame.dataset.orientation = "portrait";
+
+        if (item.type === "video" && isActive) {
+          const video = document.createElement("video");
+          video.className = "about-feed-video";
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.src = item.src;
+          video.setAttribute("aria-label", item.alt || item.title || "Видео о Светлане");
+          video.style.setProperty("--feed-crop-top", item.cropTop || "0px");
+          if (item.poster) video.poster = item.poster;
+          video.addEventListener("loadedmetadata", function () {
+            if (video.videoWidth > video.videoHeight * 1.2) {
+              frame.dataset.orientation = "landscape";
+            }
+          });
+          frame.appendChild(video);
+        } else {
+          frame.appendChild(createImage(item));
+        }
       }
-    }
 
-    function updateCaption() {
-      const item = items[activeIndex];
-      typeLabel.textContent = item.type === "video" ? "ВИДЕО" : "ФОТО";
-      titleLabel.textContent = item.title || "О Светлане";
-      descriptionLabel.textContent = item.description || "";
-      countLabel.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
-    }
-
-    function updateScrollProgress() {
-      if (!progressBar) return;
-      const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-      const ratio = Math.max(0, Math.min(1, viewport.scrollLeft / maxScroll));
-      progressBar.style.transform = "translateX(" + (ratio * 194) + "%)";
-    }
-
-    function centerSlide(renderIndex, smooth) {
-      const slide = track.querySelector('[data-render-index="' + renderIndex + '"]');
-      if (!slide) return;
-      const slideRect = slide.getBoundingClientRect();
-      const viewportRect = viewport.getBoundingClientRect();
-      const left = viewport.scrollLeft + slideRect.left - viewportRect.left
-        + slideRect.width / 2 - viewport.clientWidth / 2;
-      programmaticScroll = true;
-      window.clearTimeout(programmaticScrollTimer);
-      viewport.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
-      programmaticScrollTimer = window.setTimeout(function () {
-        programmaticScroll = false;
-      }, smooth ? 850 : 80);
-    }
-
-    function setActive(nextIndex, moveViewport, renderPosition) {
-      activeIndex = (nextIndex + items.length) % items.length;
-      activeRenderIndex = typeof renderPosition === "number"
-        ? renderPosition
-        : (items.length > 1 ? activeIndex + 1 : 0);
-
-      track.querySelectorAll(".about-feed-slide").forEach(function (slide, position) {
-        const realIndex = itemIndexForPosition(position);
-        updateSlide(slide, renderItems[position], realIndex, position === activeRenderIndex);
-      });
-      updateCaption();
-
-      if (moveViewport) {
-        window.requestAnimationFrame(function () { centerSlide(activeRenderIndex, true); });
+      function updateCaption() {
+        const item = items[activeIndex];
+        if (typeLabel) typeLabel.textContent = item.type === "video" ? "ВИДЕО" : "ФОТО";
+        if (titleLabel) titleLabel.textContent = item.title || "О Светлане";
+        if (descriptionLabel) descriptionLabel.textContent = item.description || "";
+        if (countLabel) {
+          countLabel.textContent = String(activeIndex + 1).padStart(2, "0")
+            + " / " + String(items.length).padStart(2, "0");
+        }
+        updateProgress();
       }
-    }
 
-    renderItems.forEach(function (item, position) {
-      const realIndex = itemIndexForPosition(position);
-      const slide = document.createElement("article");
-      slide.className = "about-feed-slide";
-      slide.dataset.feedIndex = String(realIndex);
-      slide.dataset.renderIndex = String(position);
-      const frame = document.createElement("div");
-      frame.className = "about-feed-media";
-      slide.appendChild(frame);
-      updateSlide(slide, item, realIndex, position === activeRenderIndex);
-      track.appendChild(slide);
-    });
+      function updateProgress() {
+        if (!progressBar) return;
+        const ratio = items.length > 1 ? activeIndex / (items.length - 1) : 0;
+        progressBar.style.transform = "translateX(" + (ratio * 194) + "%)";
+      }
 
-    // Mouse users can drag the strip; touch users use the browser's native swipe.
-    let dragStartX = 0;
-    let dragStartScroll = 0;
-    let isDragging = false;
+      function updateActive(nextIndex, renderPosition) {
+        activeIndex = modulo(nextIndex, items.length);
+        activeRenderIndex = typeof renderPosition === "number"
+          ? renderPosition
+          : (items.length > 1 ? activeIndex + 1 : 0);
 
-    viewport.addEventListener("pointerdown", function (event) {
-      if (event.pointerType !== "mouse" || (event.target.closest && event.target.closest("video, button"))) return;
-      isDragging = true;
-      dragStartX = event.clientX;
-      dragStartScroll = viewport.scrollLeft;
-      viewport.classList.add("is-dragging");
-      viewport.setPointerCapture(event.pointerId);
-    });
+        track.querySelectorAll(".about-feed-slide").forEach(function (slide, position) {
+          updateSlide(slide, renderItems[position], position === activeRenderIndex);
+        });
+        updateCaption();
+      }
 
-    viewport.addEventListener("pointermove", function (event) {
-      if (!isDragging) return;
-      viewport.scrollLeft = dragStartScroll - (event.clientX - dragStartX);
-    });
+      function centerSlide(renderPosition, smooth) {
+        const slide = track.querySelector('[data-render-index="' + renderPosition + '"]');
+        if (!slide) return;
+        const left = slide.offsetLeft + slide.offsetWidth / 2 - viewport.clientWidth / 2;
+        programmaticScroll = true;
+        window.clearTimeout(programmaticTimer);
+        if (smooth && typeof viewport.scrollTo === "function") {
+          viewport.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+        } else {
+          viewport.scrollLeft = Math.max(0, left);
+        }
+        programmaticTimer = window.setTimeout(function () {
+          programmaticScroll = false;
+        }, smooth ? 700 : 120);
+      }
 
-    function stopDragging() {
-      isDragging = false;
-      viewport.classList.remove("is-dragging");
-    }
-    viewport.addEventListener("pointerup", stopDragging);
-    viewport.addEventListener("pointercancel", stopDragging);
-    viewport.addEventListener("lostpointercapture", stopDragging);
+      function goTo(nextIndex, smooth) {
+        const normalized = modulo(nextIndex, items.length);
+        const renderPosition = items.length > 1 ? normalized + 1 : 0;
+        updateActive(normalized, renderPosition);
+        centerSlide(renderPosition, smooth !== false);
+      }
 
-    viewport.addEventListener("scroll", function () {
-      updateScrollProgress();
-      if (scrollFrame || programmaticScroll) return;
-      scrollFrame = true;
-      window.requestAnimationFrame(function () {
-        scrollFrame = false;
-        const center = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+      function nearestRenderPosition() {
+        const center = viewport.scrollLeft + viewport.clientWidth / 2;
         let nearestPosition = activeRenderIndex;
         let nearestDistance = Infinity;
         track.querySelectorAll(".about-feed-slide").forEach(function (slide, position) {
-          const rect = slide.getBoundingClientRect();
-          const distance = Math.abs((rect.left + rect.width / 2) - center);
+          const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+          const distance = Math.abs(slideCenter - center);
           if (distance < nearestDistance) {
             nearestDistance = distance;
             nearestPosition = position;
           }
         });
+        return nearestPosition;
+      }
 
-        if (nearestPosition !== activeRenderIndex) {
-          const realIndex = itemIndexForPosition(nearestPosition);
-          const isEdgeCopy = items.length > 1 &&
-            (nearestPosition === 0 || nearestPosition === items.length + 1);
-          setActive(realIndex, false, nearestPosition);
-          if (isEdgeCopy) {
-            window.requestAnimationFrame(function () {
-              centerSlide(realIndex + 1, false);
-              setActive(realIndex, false, realIndex + 1);
-              updateScrollProgress();
-            });
-          }
+      function syncAfterSwipe() {
+        if (programmaticScroll) return;
+        const position = nearestRenderPosition();
+        const edgeClone = items.length > 1
+          && (position === 0 || position === items.length + 1);
+        const realIndex = itemIndexForPosition(position);
+
+        if (edgeClone) {
+          // Перемещаемся с клона на тот же оригинал без анимации — пользователь не видит скачка.
+          const originalPosition = realIndex + 1;
+          updateActive(realIndex, originalPosition);
+          centerSlide(originalPosition, false);
+        } else if (position !== activeRenderIndex) {
+          updateActive(realIndex, position);
+        }
+      }
+
+      function scheduleSwipeSync() {
+        if (programmaticScroll) return;
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(syncAfterSwipe, 140);
+      }
+
+      renderItems.forEach(function (item, position) {
+        const slide = document.createElement("article");
+        slide.className = "about-feed-slide";
+        slide.dataset.feedIndex = String(itemIndexForPosition(position));
+        slide.dataset.renderIndex = String(position);
+        const frame = document.createElement("div");
+        frame.className = "about-feed-media";
+        slide.appendChild(frame);
+        updateSlide(slide, item, position === activeRenderIndex);
+        track.appendChild(slide);
+      });
+
+      if (prevButton) {
+        prevButton.addEventListener("click", function () { goTo(activeIndex - 1, true); });
+        prevButton.hidden = items.length < 2;
+      }
+      if (nextButton) {
+        nextButton.addEventListener("click", function () { goTo(activeIndex + 1, true); });
+        nextButton.hidden = items.length < 2;
+      }
+
+      // На телефонах остаётся нативный горизонтальный свайп; на компьютере можно тянуть мышью.
+      viewport.addEventListener("pointerdown", function (event) {
+        if (event.pointerType !== "mouse" || (event.target.closest && event.target.closest("video, button"))) return;
+        isDragging = true;
+        dragStartX = event.clientX;
+        dragStartScroll = viewport.scrollLeft;
+        viewport.classList.add("is-dragging");
+        if (viewport.setPointerCapture) viewport.setPointerCapture(event.pointerId);
+      });
+      viewport.addEventListener("pointermove", function (event) {
+        if (!isDragging) return;
+        viewport.scrollLeft = dragStartScroll - (event.clientX - dragStartX);
+      });
+      function stopDragging() {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove("is-dragging");
+        scheduleSwipeSync();
+      }
+      viewport.addEventListener("pointerup", stopDragging);
+      viewport.addEventListener("pointercancel", stopDragging);
+      viewport.addEventListener("lostpointercapture", stopDragging);
+
+      viewport.addEventListener("scroll", function () {
+        scheduleSwipeSync();
+      }, { passive: true });
+      viewport.addEventListener("scrollend", syncAfterSwipe);
+
+      viewport.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          goTo(activeIndex - 1, true);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          goTo(activeIndex + 1, true);
         }
       });
-    });
 
-    viewport.addEventListener("wheel", function (event) {
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && viewport.scrollWidth > viewport.clientWidth) {
-        event.preventDefault();
-        viewport.scrollLeft += event.deltaY;
-      }
-    }, { passive: false });
-
-    viewport.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setActive(activeIndex - 1, true);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setActive(activeIndex + 1, true);
-      }
-    });
-
-    updateCaption();
-    window.requestAnimationFrame(function () {
-      centerSlide(activeRenderIndex, false);
-      updateScrollProgress();
-    });
+      // Первый оригинальный материал центрируется сразу после расчёта размеров страницы.
+      updateActive(0, items.length > 1 ? 1 : 0);
+      window.requestAnimationFrame(function () {
+        centerSlide(items.length > 1 ? 1 : 0, false);
+      });
+    }
   }
 
 });
