@@ -1022,3 +1022,6 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   .about-feed-arrow,
   .about-feed-media { transition: none; }
 }
+
+.about-feed-viewport:before,
+.about-feed-viewport:after { display: none; }
