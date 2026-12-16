@@ -242,11 +242,8 @@ document.addEventListener("DOMContentLoaded", function () {
           if (isEdgeCopy) {
             window.requestAnimationFrame(function () {
               centerSlide(realIndex + 1, false);
-              activeRenderIndex = realIndex + 1;
-              track.querySelectorAll(".about-feed-slide").forEach(function (slide, position) {
-                slide.classList.toggle("is-active", position === activeRenderIndex);
-                slide.setAttribute("aria-current", position === activeRenderIndex ? "true" : "false");
-              });
+              setActive(realIndex, false, realIndex + 1);
+              updateScrollProgress();
             });
           }
         }
