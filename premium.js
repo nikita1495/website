@@ -53,8 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (aboutFeedRoot && Array.isArray(aboutFeedItems) && aboutFeedItems.length) {
     const viewport = aboutFeedRoot.querySelector("[data-about-feed-viewport]");
     const track = aboutFeedRoot.querySelector("[data-about-feed-track]");
-    const previousButton = aboutFeedRoot.querySelector("[data-about-feed-prev]");
-    const nextButton = aboutFeedRoot.querySelector("[data-about-feed-next]");
+    const progressBar = aboutFeedRoot.querySelector("[data-about-feed-progress]");
     const typeLabel = aboutFeedRoot.querySelector("[data-about-feed-type]");
     const titleLabel = aboutFeedRoot.querySelector("[data-about-feed-title]");
     const descriptionLabel = aboutFeedRoot.querySelector("[data-about-feed-description]");
@@ -127,6 +126,13 @@ document.addEventListener("DOMContentLoaded", function () {
       countLabel.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
     }
 
+    function updateScrollProgress() {
+      if (!progressBar) return;
+      const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+      const ratio = Math.max(0, Math.min(1, viewport.scrollLeft / maxScroll));
+      progressBar.style.transform = "scaleX(" + Math.max(.12, ratio) + ")";
+    }
+
     function centerSlide(index, smooth) {
       const slide = track.querySelector('[data-feed-index="' + index + '"]');
       if (!slide) return;
@@ -164,10 +170,35 @@ document.addEventListener("DOMContentLoaded", function () {
       track.appendChild(slide);
     });
 
-    previousButton.addEventListener("click", function () { setActive(activeIndex - 1, true); });
-    nextButton.addEventListener("click", function () { setActive(activeIndex + 1, true); });
+    // Mouse users can drag the strip; touch users use the browser's native swipe.
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let isDragging = false;
+
+    viewport.addEventListener("pointerdown", function (event) {
+      if (event.pointerType !== "mouse" || event.target.closest("video, button")) return;
+      isDragging = true;
+      dragStartX = event.clientX;
+      dragStartScroll = viewport.scrollLeft;
+      viewport.classList.add("is-dragging");
+      viewport.setPointerCapture(event.pointerId);
+    });
+
+    viewport.addEventListener("pointermove", function (event) {
+      if (!isDragging) return;
+      viewport.scrollLeft = dragStartScroll - (event.clientX - dragStartX);
+    });
+
+    function stopDragging() {
+      isDragging = false;
+      viewport.classList.remove("is-dragging");
+    }
+    viewport.addEventListener("pointerup", stopDragging);
+    viewport.addEventListener("pointercancel", stopDragging);
+    viewport.addEventListener("lostpointercapture", stopDragging);
 
     viewport.addEventListener("scroll", function () {
+      updateScrollProgress();
       if (scrollFrame || programmaticScroll) return;
       scrollFrame = true;
       window.requestAnimationFrame(function () {
