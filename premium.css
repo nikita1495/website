@@ -1305,3 +1305,19 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
   .finder-option, .finder-option-arrow, .finder-progress span { transition: none; }
   .finder-result { animation: none; }
 }
+
+
+.finder-stage-enter { animation: finder-arrive .32s ease both; }
+.finder-telegram-link {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  border-bottom: 1px solid #c9d2c5;
+  padding-bottom: 3px;
+}
+.finder-telegram-link:hover { color: var(--clay); border-color: var(--clay); }
+@media (max-width: 780px) {
+  .finder-telegram-link { align-self: center; }
+}
