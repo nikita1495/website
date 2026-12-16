@@ -46,4 +46,156 @@ document.addEventListener("DOMContentLoaded", function () {
   } else {
     revealItems.forEach(function (item) { item.classList.add("is-visible"); });
   }
+
+  // The "О Светлане" gallery is driven by the separate ABOUT_SVETLANA_FEED list.
+  const aboutFeedRoot = document.querySelector("[data-about-feed]");
+  const aboutFeedItems = window.ABOUT_SVETLANA_FEED;
+  if (aboutFeedRoot && Array.isArray(aboutFeedItems) && aboutFeedItems.length) {
+    const viewport = aboutFeedRoot.querySelector("[data-about-feed-viewport]");
+    const track = aboutFeedRoot.querySelector("[data-about-feed-track]");
+    const previousButton = aboutFeedRoot.querySelector("[data-about-feed-prev]");
+    const nextButton = aboutFeedRoot.querySelector("[data-about-feed-next]");
+    const typeLabel = aboutFeedRoot.querySelector("[data-about-feed-type]");
+    const titleLabel = aboutFeedRoot.querySelector("[data-about-feed-title]");
+    const descriptionLabel = aboutFeedRoot.querySelector("[data-about-feed-description]");
+    const countLabel = aboutFeedRoot.querySelector("[data-about-feed-count]");
+    const items = aboutFeedItems.filter(function (item) {
+      return item && (item.type === "video" || item.type === "image") && item.src;
+    });
+    let activeIndex = 0;
+    let scrollFrame = false;
+    let programmaticScroll = false;
+    let programmaticScrollTimer;
+
+    function createImage(item) {
+      const image = document.createElement("img");
+      image.src = item.type === "video" ? (item.poster || "avatar.jpg") : item.src;
+      image.alt = item.alt || item.title || "Материал о Светлане";
+      image.loading = "lazy";
+      image.addEventListener("load", function () {
+        const frame = image.closest(".about-feed-media");
+        if (frame && image.naturalWidth > image.naturalHeight * 1.2) {
+          frame.dataset.orientation = "landscape";
+        }
+      });
+      return image;
+    }
+
+    function updateSlide(slide, item, index, isActive) {
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-current", isActive ? "true" : "false");
+      const frame = slide.querySelector(".about-feed-media");
+      frame.replaceChildren();
+      frame.dataset.orientation = "portrait";
+
+      if (item.type === "video" && isActive) {
+        const video = document.createElement("video");
+        video.className = "about-feed-video";
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.src = item.src;
+        video.setAttribute("aria-label", item.alt || item.title || "Видео о Светлане");
+        video.style.setProperty("--feed-crop-top", item.cropTop || "0px");
+        if (item.poster) video.poster = item.poster;
+        video.addEventListener("loadedmetadata", function () {
+          if (video.videoWidth > video.videoHeight * 1.2) {
+            frame.dataset.orientation = "landscape";
+          }
+        });
+        frame.appendChild(video);
+      } else {
+        frame.appendChild(createImage(item));
+      }
+
+      if (!isActive) {
+        const select = document.createElement("button");
+        select.type = "button";
+        select.className = "about-feed-select";
+        select.setAttribute("aria-label", "Открыть материал: " + (item.title || "без названия"));
+        select.textContent = item.type === "video" ? "▶" : "↗";
+        select.addEventListener("click", function () { setActive(index, true); });
+        frame.appendChild(select);
+      }
+    }
+
+    function updateCaption() {
+      const item = items[activeIndex];
+      typeLabel.textContent = item.type === "video" ? "ВИДЕО" : "ФОТО";
+      titleLabel.textContent = item.title || "О Светлане";
+      descriptionLabel.textContent = item.description || "";
+      countLabel.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+    }
+
+    function centerSlide(index, smooth) {
+      const slide = track.querySelector('[data-feed-index="' + index + '"]');
+      if (!slide) return;
+      const left = slide.offsetLeft - (viewport.clientWidth - slide.offsetWidth) / 2;
+      programmaticScroll = true;
+      window.clearTimeout(programmaticScrollTimer);
+      viewport.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
+      programmaticScrollTimer = window.setTimeout(function () {
+        programmaticScroll = false;
+      }, smooth ? 850 : 80);
+    }
+
+    function setActive(nextIndex, moveViewport) {
+      activeIndex = (nextIndex + items.length) % items.length;
+      track.querySelectorAll(".about-feed-slide").forEach(function (slide, index) {
+        updateSlide(slide, items[index], index, index === activeIndex);
+      });
+      updateCaption();
+      if (moveViewport) {
+        window.requestAnimationFrame(function () { centerSlide(activeIndex, true); });
+      }
+    }
+
+    items.forEach(function (item, index) {
+      const slide = document.createElement("article");
+      slide.className = "about-feed-slide";
+      slide.dataset.feedIndex = String(index);
+      const frame = document.createElement("div");
+      frame.className = "about-feed-media";
+      slide.appendChild(frame);
+      updateSlide(slide, item, index, index === activeIndex);
+      track.appendChild(slide);
+    });
+
+    previousButton.addEventListener("click", function () { setActive(activeIndex - 1, true); });
+    nextButton.addEventListener("click", function () { setActive(activeIndex + 1, true); });
+
+    viewport.addEventListener("scroll", function () {
+      if (scrollFrame || programmaticScroll) return;
+      scrollFrame = true;
+      window.requestAnimationFrame(function () {
+        scrollFrame = false;
+        const center = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+        let nearestIndex = activeIndex;
+        let nearestDistance = Infinity;
+        track.querySelectorAll(".about-feed-slide").forEach(function (slide, index) {
+          const rect = slide.getBoundingClientRect();
+          const distance = Math.abs((rect.left + rect.width / 2) - center);
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestIndex = index;
+          }
+        });
+        if (nearestIndex !== activeIndex) setActive(nearestIndex, false);
+      });
+    });
+
+    viewport.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setActive(activeIndex - 1, true);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setActive(activeIndex + 1, true);
+      }
+    });
+
+    updateCaption();
+    window.requestAnimationFrame(function () { centerSlide(activeIndex, false); });
+  }
+
 });
