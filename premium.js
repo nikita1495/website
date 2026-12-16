@@ -309,4 +309,210 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+
+  // Интерактивный помощник выбора формата: ответы остаются в браузере и не отправляются.
+  document.querySelectorAll("[data-format-finder]").forEach(function (root) {
+    const stage = root.querySelector("[data-finder-stage]");
+    const progress = root.querySelector("[data-finder-progress]");
+    const stepLabel = root.querySelector("[data-finder-step-label]");
+    const backButton = root.querySelector("[data-finder-back]");
+    if (!stage || !progress || !stepLabel || !backButton) return;
+
+    const questions = [
+      {
+        eyebrow: "01 — ОТПРАВНАЯ ТОЧКА",
+        title: "Что вам сейчас ближе всего?",
+        hint: "Выберите вариант, который точнее описывает ваш запрос.",
+        answers: [
+          ["guide","Хочу разобраться самостоятельно","В своём темпе, шаг за шагом."],
+          ["consultations","Хочу личного внимания и диалога","Обсудить свою ситуацию со Светланой."],
+          ["detox","Мне ближе готовая программа","Понятная структура и отдельный продукт."],
+          ["club","Хочу регулярности и сообщества","Практики и пространство клуба."]
+        ]
+      },
+      {
+        eyebrow: "02 — КАК ВАМ КОМФОРТНЕЕ",
+        title: "Какой способ участия вам ближе?",
+        hint: "Подумайте, какая поддержка сейчас была бы уместна.",
+        answers: [
+          ["guide","Самостоятельно","Хочу изучать материалы без личного сопровождения."],
+          ["consultations","В личном диалоге","Для меня важна возможность обсудить свой запрос."],
+          ["club","Вместе с сообществом","Мне близки регулярные практики и общение."],
+          ["detox","По готовой программе","Предпочитаю заранее подготовленную структуру."]
+        ]
+      },
+      {
+        eyebrow: "03 — ВАШ РИТМ",
+        title: "Какой ритм участия вам подходит?",
+        hint: "Здесь нет правильного ответа — ориентируйтесь на свои возможности.",
+        answers: [
+          ["guide","В удобное для меня время","Хочу возвращаться к материалам самостоятельно."],
+          ["consultations","По согласованному графику","Готов(а) выделять время на личные консультации."],
+          ["detox","Пройти отдельную программу","Хочу сначала изучить содержание и условия."],
+          ["club","Регулярно возвращаться к практике","Мне важно постоянное пространство участия."]
+        ]
+      }
+    ];
+    const products = {
+      guide: {
+        name: "Практическое руководство «5 ключей»",
+        price: "1 000 ₽",
+        priceNote: "Единоразовая покупка",
+        description: "Пять последовательных тем о повторяющихся сценариях и автоматических реакциях. Самостоятельная работа в удобном темпе.",
+        url: "guide.html",
+        cta: "Посмотреть программу"
+      },
+      consultations: {
+        name: "Личные консультации со Светланой",
+        price: "2 000 ₽",
+        priceNote: "Стоимость консультации",
+        description: "Индивидуальная работа с вашим запросом и поддержка в Telegram на протяжении согласованного периода. Уточните доступность и условия до записи.",
+        url: "consultations.html",
+        cta: "Посмотреть формат"
+      },
+      detox: {
+        name: "Детокс-программа",
+        price: "1 490 ₽",
+        priceNote: "Стоимость программы",
+        description: "Отдельная авторская программа с заранее определённым содержанием. Перед решением ознакомьтесь с описанием, составом и условиями участия.",
+        url: "detox.html",
+        cta: "Изучить программу"
+      },
+      club: {
+        name: "Клуб Светланы",
+        price: "1 790 ₽",
+        priceNote: "Подписка на клуб",
+        description: "Закрытое пространство с практиками, тематическими встречами и сообществом. Посмотрите условия доступа и период подписки.",
+        url: "club.html",
+        cta: "Посмотреть клуб"
+      }
+    };
+    let step = 0;
+    let answers = [];
+
+    function renderQuestion() {
+      const question = questions[step];
+      stepLabel.textContent = "ШАГ 0" + (step + 1) + " / 03";
+      progress.style.width = ((step + 1) / 3 * 100) + "%";
+      backButton.hidden = step === 0;
+      stage.replaceChildren();
+
+      const eyebrow = document.createElement("p");
+      eyebrow.className = "finder-question-index";
+      eyebrow.textContent = question.eyebrow;
+      const title = document.createElement("h3");
+      title.className = "finder-question";
+      title.textContent = question.title;
+      const hint = document.createElement("p");
+      hint.className = "finder-hint";
+      hint.textContent = question.hint;
+      const options = document.createElement("div");
+      options.className = "finder-options";
+
+      question.answers.forEach(function (answer, index) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "finder-option";
+        button.dataset.finderAnswer = answer[0];
+
+        const number = document.createElement("span");
+        number.className = "finder-option-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const copy = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = answer[1];
+        const small = document.createElement("small");
+        small.textContent = answer[2];
+        copy.append(strong, small);
+        const arrow = document.createElement("span");
+        arrow.className = "finder-option-arrow";
+        arrow.textContent = "↗";
+        button.append(number, copy, arrow);
+        button.addEventListener("click", function () {
+          answers[step] = answer[0];
+          if (step < questions.length - 1) {
+            step += 1;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+        options.appendChild(button);
+      });
+      stage.append(eyebrow, title, hint, options);
+    }
+
+    function renderResult() {
+      const scores = { guide: 0, consultations: 0, detox: 0, club: 0 };
+      answers.forEach(function (answer) { scores[answer] += 1; });
+      const order = ["guide", "consultations", "detox", "club"];
+      const winner = order.reduce(function (best, key) {
+        return scores[key] > scores[best] ? key : best;
+      }, order[0]);
+      const product = products[winner];
+
+      stepLabel.textContent = "ВАШ ОРИЕНТИР";
+      progress.style.width = "100%";
+      backButton.hidden = false;
+      stage.replaceChildren();
+
+      const result = document.createElement("div");
+      result.className = "finder-result";
+      const eyebrow = document.createElement("p");
+      eyebrow.className = "finder-result-label";
+      eyebrow.textContent = "ВОЗМОЖНО, ВАМ ПОДОЙДЁТ";
+      const title = document.createElement("h3");
+      title.textContent = product.name;
+      const description = document.createElement("p");
+      description.className = "finder-result-description";
+      description.textContent = product.description;
+      const card = document.createElement("div");
+      card.className = "finder-result-card";
+      const copy = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = product.name;
+      const note = document.createElement("small");
+      note.textContent = product.priceNote;
+      copy.append(name, note);
+      const price = document.createElement("span");
+      price.className = "finder-result-price";
+      price.textContent = product.price;
+      card.append(copy, price);
+
+      const actions = document.createElement("div");
+      actions.className = "finder-result-actions";
+      const link = document.createElement("a");
+      link.className = "button button-dark";
+      link.href = product.url;
+      link.textContent = product.cta + " ↗";
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "finder-reset";
+      reset.textContent = "Пройти ещё раз";
+      reset.addEventListener("click", function () {
+        step = 0;
+        answers = [];
+        renderQuestion();
+      });
+      actions.append(link, reset);
+
+      const disclaimer = document.createElement("p");
+      disclaimer.className = "finder-result-note";
+      disclaimer.textContent = "Это предварительная рекомендация по вашим ответам, а не обязательное решение. Сравните содержание и условия на странице программы. Ответы не сохраняются и не отправляются.";
+      result.append(eyebrow, title, description, card, actions, disclaimer);
+      stage.appendChild(result);
+    }
+
+    backButton.addEventListener("click", function () {
+      if (step > 0) {
+        step -= 1;
+        renderQuestion();
+      } else {
+        answers = [];
+        renderQuestion();
+      }
+    });
+    renderQuestion();
+  });
+
 });
