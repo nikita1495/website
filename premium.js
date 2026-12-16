@@ -451,7 +451,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const order = ["guide", "consultations", "detox", "club"];
       const winner = order.reduce(function (best, key) {
         return scores[key] > scores[best] ? key : best;
-      }, order[0]);
+      }, answers[0] || order[0]);
       const product = products[winner];
 
       stepLabel.textContent = "ВАШ ОРИЕНТИР";
