@@ -348,3 +348,258 @@ html.js-ready [data-reveal].is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html.js-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+
+/* Visual refinement: stronger section hierarchy, product pricing and card contrast. */
+.approach-section {
+  background: var(--ink);
+  color: #f5f2e9;
+}
+.approach-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 34px;
+}
+.approach-section .section-aside { margin-bottom: 20px; }
+.approach-section .section-number { color: #cfb78f; }
+.approach-section .section-label { color: #c4d1c5; }
+.approach-intro { max-width: 860px; }
+.approach-intro h2 {
+  margin: 0 0 20px;
+  color: #f5f2e9;
+  font: 400 clamp(40px, 4.5vw, 58px)/1.1 var(--serif);
+  letter-spacing: -.035em;
+}
+.approach-intro h2 em { color: #c4d2c2; }
+.approach-intro .serif-lead { max-width: 700px; margin: 0 0 13px; color: #e2e8de; }
+.approach-description { max-width: 730px; margin: 0; color: #b7c5b8; font-size: 12px; line-height: 1.85; }
+.approach-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 5px;
+}
+.approach-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff25;
+  background: #f7f5ed;
+  color: var(--ink);
+}
+.approach-card-image { position: relative; height: 190px; overflow: hidden; background: #dce3d8; }
+.approach-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.approach-card:hover .approach-card-image img { transform: scale(1.045); }
+.approach-card-image span {
+  position: absolute;
+  top: 13px;
+  left: 15px;
+  color: white;
+  font: 17px var(--serif);
+  text-shadow: 0 1px 5px #0008;
+}
+.approach-card-copy { min-height: 140px; padding: 21px 22px 23px; }
+.approach-card-copy h3 { margin: 0 0 8px; color: var(--ink); font: 25px var(--serif); font-weight: 400; }
+.approach-card-copy p { margin: 0; color: #68776d; font-size: 11px; line-height: 1.8; }
+
+/* All four offer cards share the same visual weight. */
+.offer-card,
+.offer-card-featured {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: #d8dacf;
+}
+.offer-card-featured .offer-eyebrow,
+.offer-eyebrow { color: var(--clay); }
+.offer-card-featured .offer-copy>p:not(.offer-eyebrow),
+.offer-copy>p:not(.offer-eyebrow) { color: #788279; }
+.offer-card-featured .offer-meta,
+.offer-meta { border-color: #dfe1d7; color: #788279; }
+.offer-art { min-height: 255px; }
+.offer-price-row {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #dfe1d7;
+}
+.offer-price-row strong { color: var(--ink); font: 29px var(--serif); font-weight: 400; }
+.offer-price-row span { color: #8b948b; font-size: 9px; }
+.offer-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 650;
+}
+.offer-more span { color: var(--clay); font-size: 16px; transition: transform .2s ease; }
+.offer-card:hover .offer-more span { transform: translate(3px,-2px); }
+.offer-copy { min-height: 100%; }
+.offer-copy h3 { min-height: 1.15em; }
+
+/* Real portrait instead of a monogram placeholder. */
+.about-photo-frame {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background: #d9dfd4;
+  border: 1px solid #d4d8cd;
+}
+.about-photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 27%;
+}
+.about-photo-frame:after {
+  position: absolute;
+  content: "";
+  inset: 52% 0 0;
+  background: linear-gradient(180deg, transparent, #14291f96);
+}
+.about-photo-caption {
+  position: absolute;
+  z-index: 1;
+  right: 23px;
+  bottom: 22px;
+  left: 25px;
+  display: grid;
+  gap: 4px;
+  color: #fff;
+}
+.about-photo-caption span { color: #e1d7c6; font-size: 8px; letter-spacing: .16em; }
+.about-photo-caption strong { font: 27px var(--serif); font-weight: 400; }
+
+/* Higher contrast for the three "How to start" steps. */
+.journey-steps article {
+  min-height: 190px;
+  padding: 25px 24px;
+  border: 1px solid #20372f;
+  background: var(--ink);
+  box-shadow: 0 12px 30px #20372f12;
+}
+.journey-steps article>span { color: #d0b58a; }
+.journey-steps h3 { color: #f5f2e9; }
+.journey-steps p { color: #c2cec2; }
+.payment-note { border-left-color: var(--clay); background: #f8f6f0; }
+
+/* Product-format hero: photographic artwork without the decorative cheap-looking circle. */
+.page-hero-art-photo {
+  min-height: 390px;
+  display: block;
+  background: #dce3d8;
+}
+.page-hero-art-photo>img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-art-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: grid;
+  gap: 4px;
+  padding: 15px 18px;
+  background: #f7f4eced;
+}
+.page-art-caption span { color: var(--clay); font-size: 7px; font-weight: 700; letter-spacing: .16em; }
+.page-art-caption strong { color: var(--ink); font: 19px var(--serif); font-weight: 400; }
+
+/* Whole format row is clickable; the "Подробнее" affordance remains visible. */
+.format-row-anchor {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid transparent;
+  padding: 30px 22px;
+  margin-inline: -22px;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.format-row-anchor:hover {
+  background: #fbfaf6;
+  border-color: #d8ddd2;
+  box-shadow: 0 16px 38px #20372f0b;
+}
+.format-row-anchor:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+.format-row-anchor .text-link { margin-top: 8px; }
+.format-row-anchor .text-link span { color: var(--clay); }
+.format-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  margin: 17px 0 8px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.format-price strong { color: var(--ink); font: 31px var(--serif); font-weight: 400; }
+.format-price>span { color: #879187; font-size: 9px; }
+
+/* Transparent, visible price on detail pages. */
+.price-highlight {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 22px;
+  padding: 13px 17px;
+  border: 1px solid #d2d9cf;
+  background: #e8ede5;
+}
+.price-highlight strong { color: var(--ink); font: 29px var(--serif); font-weight: 400; }
+.price-highlight span { color: #69786d; font-size: 10px; }
+
+/* Comparison links use a whole-card hit area, not only a small text link. */
+.choose-grid>a {
+  display: block;
+  padding: 22px;
+  border: 1px solid #cbd4c8;
+  background: #f9f8f2;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.choose-grid>a:hover {
+  transform: translateY(-3px);
+  border-color: #aab8a8;
+  background: #fff;
+  box-shadow: 0 12px 28px #20372f0b;
+}
+.choose-grid>a strong { display: block; font: 20px/1.3 var(--serif); font-weight: 400; }
+.choose-grid>a p { min-height: 50px; margin: 9px 0 12px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.choose-grid>a>span { color: var(--ink); font-size: 10px; font-weight: 650; }
+.choose-grid>a>span:after { content: " ↗"; color: var(--clay); }
+
+@media (max-width: 780px) {
+  .approach-points { grid-template-columns: 1fr; gap: 11px; }
+  .approach-card { display: grid; grid-template-columns: 145px 1fr; }
+  .approach-card-image { height: 100%; min-height: 140px; }
+  .approach-card-copy { min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 18px; }
+  .approach-card-copy h3 { font-size: 22px; }
+  .about-photo-frame { width: min(100%, 430px); min-height: 420px; justify-self: center; }
+  .journey-steps article { min-height: 175px; padding: 19px 17px; }
+  .page-hero-art-photo { min-height: 285px; }
+  .format-row-anchor { margin-inline: -10px; padding: 21px 10px 25px; gap: 18px; }
+}
+@media (max-width: 480px) {
+  .approach-intro h2 { font-size: 38px; }
+  .approach-card { grid-template-columns: 112px 1fr; }
+  .approach-card-image { min-height: 132px; }
+  .approach-card-copy { padding: 14px; }
+  .approach-card-copy h3 { font-size: 19px; }
+  .approach-card-copy p { font-size: 10px; }
+  .about-photo-frame { min-height: 380px; }
+  .price-highlight { display: flex; align-items: flex-start; flex-direction: column; gap: 2px; }
+}
