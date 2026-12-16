@@ -130,7 +130,10 @@ document.addEventListener("DOMContentLoaded", function () {
     function centerSlide(index, smooth) {
       const slide = track.querySelector('[data-feed-index="' + index + '"]');
       if (!slide) return;
-      const left = slide.offsetLeft - (viewport.clientWidth - slide.offsetWidth) / 2;
+      const slideRect = slide.getBoundingClientRect();
+      const viewportRect = viewport.getBoundingClientRect();
+      const left = viewport.scrollLeft + slideRect.left - viewportRect.left
+        + slideRect.width / 2 - viewport.clientWidth / 2;
       programmaticScroll = true;
       window.clearTimeout(programmaticScrollTimer);
       viewport.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
@@ -183,6 +186,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (nearestIndex !== activeIndex) setActive(nearestIndex, false);
       });
     });
+
+
+    viewport.addEventListener("wheel", function (event) {
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && viewport.scrollWidth > viewport.clientWidth) {
+        event.preventDefault();
+        viewport.scrollLeft += event.deltaY;
+      }
+    }, { passive: false });
 
     viewport.addEventListener("keydown", function (event) {
       if (event.key === "ArrowLeft") {
